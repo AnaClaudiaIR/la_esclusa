@@ -1,10 +1,10 @@
 PRUEBA INICIAL:
 	Tanto el dron como el jugador pueden abrir la puerta al tocar el sensor. Para solucionarlo, se modifica la máscara del dron para que no afecte lo que esté en la capa 2, siendo el sensor.
 	
-	Pruebas: 
-		* el jugador pisa el sensor por primera vez (puerta abierta --> contador 1)
-		* el dron cruza antes (puerta cerrada --> contador 0)
-		* el jugador sale y vuelve a entrar (puerta abierta --> contador 1).
+Pruebas: 
+	* el jugador pisa el sensor por primera vez (puerta abierta --> contador 1)
+	* el dron cruza antes (puerta cerrada --> contador 0)
+	* el jugador sale y vuelve a entrar (puerta abierta --> contador 1).
 
 MODIFICACIONES:
 	* Se modifica para que el número de activaciones no suba de 1, al ser solo el jugador quien lo cambia.
