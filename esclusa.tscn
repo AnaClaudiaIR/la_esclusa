@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bf0r1i5skb57r" path="res://dron.gd" id="3"]
 [ext_resource type="Texture2D" uid="uid://b4pdo8lpmnlxl" path="res://nano_feliz.png" id="3_6f4so"]
 [ext_resource type="Texture2D" uid="uid://dwxley5s55w1y" path="res://BLOB NORMAL.png" id="4_be1mv"]
+[ext_resource type="Script" uid="uid://lfgsuuhd6ah7" path="res://dron_2.gd" id="4_je8hl"]
 
 [sub_resource type="RectangleShape2D" id="Norte"]
 size = Vector2(856, 14)
@@ -51,6 +52,9 @@ size = Vector2(25, 36)
 [sub_resource type="CircleShape2D" id="CircleShape2D_be1mv"]
 radius = 13.038404
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1er8"]
+size = Vector2(16.5, 20)
+
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_adaqd"]
 points = PackedVector2Array(2, -21.5, 9, -16.5, 15, -5.5, 16, 4.5, 6, 9.5, -14, 8.5, -21, 4.5, -20, -1.5, -17, -10.5, -13, -16.5, -10, -19.5, -5, -21.5)
 
@@ -61,6 +65,12 @@ script = ExtResource("1")
 position = Vector2(460, 308)
 color = Color(0.1, 0.16, 0.23, 1)
 polygon = PackedVector2Array(-428, -164, 428, -164, 428, 164, -428, 164)
+
+[node name="Trayecto" type="Polygon2D" parent="." unique_id=455570357]
+position = Vector2(606, 395)
+scale = Vector2(0.1884426, 1.7982458)
+color = Color(0.9999998, 0.069820866, 0.79866457, 1)
+polygon = PackedVector2Array(-547, -112, -546.89624, -99.280365, -546, 2, -529, 2, -529, -54.572662, -529, -112)
 
 [node name="Norte" type="StaticBody2D" parent="." unique_id=1212983091]
 position = Vector2(460, 144)
@@ -326,6 +336,24 @@ shape = SubResource("CircleShape2D_be1mv")
 position = Vector2(-435.65, 42)
 scale = Vector2(0.080204085, 0.08)
 texture = ExtResource("3_6f4so")
+
+[node name="Dron2" type="CharacterBody2D" parent="." unique_id=66007990]
+position = Vector2(1000, 348)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("4_je8hl")
+
+[node name="Area2D" type="Area2D" parent="Dron2" unique_id=841311952]
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Dron2/Area2D" unique_id=9848324]
+position = Vector2(-496.25, -64)
+shape = SubResource("RectangleShape2D_p1er8")
+
+[node name="Polygon2D" type="Polygon2D" parent="Dron2" unique_id=13387023]
+position = Vector2(-1000, -349)
+color = Color(0, 18.04701, 0, 1)
+polygon = PackedVector2Array(496, 275, 512, 275, 512, 295, 495, 295)
 
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
 position = Vector2(105, 338)

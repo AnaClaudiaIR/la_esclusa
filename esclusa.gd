@@ -62,6 +62,7 @@ func _fin_de_partida() -> void:
 	$Estado.text = "Fin de la partida. PUlsa R para repetir."
 	$Jugador.set_physics_process(false)
 	$Dron.set_physics_process(false)
+	$Dron2.set_physics_process(false)
 	
 func _on_salida_body_entered(_cuerpo: Node2D) -> void:
 	if terminado:
